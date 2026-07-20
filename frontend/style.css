@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f5f7;
+  color: #172b4d;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Auth */
+.auth-box {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: 60px auto;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+}
+
+.auth-box h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 10px;
+  background: #0079bf;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #0079bf;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: #d93025;
+  background: #fce8e6;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  display: none;
+}
+
+/* Navbar */
+.navbar {
+  background: #0079bf;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  cursor: pointer;
+}
+
+.navbar button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Projects List */
+.projects-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.create-project-box {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.create-project-box input, .create-project-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.create-project-box button {
+  background: #0079bf;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.project-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-left: 5px solid #0079bf;
+}
+
+.project-card:hover {
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.project-card h3 {
+  margin-bottom: 8px;
+}
+
+.project-card p {
+  color: #5e6c84;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.project-card .member-count {
+  font-size: 12px;
+  color: #0079bf;
+  font-weight: bold;
+}
+
+/* Board View */
+.board-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.back-btn {
+  background: #ebecf0;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-member-form {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.add-member-form input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.add-member-form button {
+  background: #0079bf;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.board-columns {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.column {
+  background: #ebecf0;
+  border-radius: 8px;
+  padding: 12px;
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.column h3 {
+  margin-bottom: 12px;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: #5e6c84;
+}
+
+.add-task-box {
+  margin-bottom: 12px;
+}
+
+.add-task-box input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.add-task-box button {
+  width: 100%;
+  padding: 8px;
+  background: white;
+  border: 1px dashed #999;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-card {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+.task-card h4 {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.task-card p {
+  font-size: 12px;

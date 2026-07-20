@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Management Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- AUTH SECTION -->
+  <div id="auth-section">
+    <div class="auth-box">
+      <h2 id="auth-title">Login</h2>
+      <p id="auth-error" class="error-msg"></p>
+
+      <input type="text" id="name-input" placeholder="Full Name" class="hidden">
+      <input type="email" id="email-input" placeholder="Email">
+      <input type="password" id="password-input" placeholder="Password">
+
+      <button id="auth-submit-btn">Login</button>
+
+      <p class="switch-link" id="switch-link">
+        Don't have an account? Register
+      </p>
+    </div>
+  </div>
+
+  <!-- PROJECTS LIST SECTION -->
+  <div id="projects-section" class="hidden">
+    <div class="navbar">
+      <h2>📋 Project Tool</h2>
+      <div>
+        <span id="welcome-text"></span>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <div class="projects-container">
+      <div class="create-project-box">
+        <input type="text" id="project-name-input" placeholder="Project name">
+        <textarea id="project-desc-input" rows="2" placeholder="Description (optional)"></textarea>
+        <button id="create-project-btn">Create Project</button>
+      </div>
+
+      <div id="projects-grid" class="project-grid"></div>
+    </div>
+  </div>
+
+  <!-- BOARD SECTION -->
+  <div id="board-section" class="hidden">
+    <div class="board-header">
+      <button class="back-btn" id="back-to-projects-btn">← Back</button>
+      <h2 id="board-project-name"></h2>
+
+      <div class="add-member-form">
+        <input type="email" id="member-email-input" placeholder="Member's email">
+        <button id="add-member-btn">Add Member</button>
+      </div>
+    </div>
+
+    <div class="board-columns">
+      <div class="column" data-status="todo">
+        <h3>To Do</h3>
+        <div class="add-task-box">
+          <input type="text" id="new-task-todo" placeholder="Task title...">
+          <button class="add-task-btn" data-status="todo">+ Add Task</button>
+        </div>
+        <div class="task-list" id="column-todo"></div>
+      </div>
+
+      <div class="column" data-status="in-progress">
+        <h3>In Progress</h3>
+        <div class="add-task-box">
+          <input type="text" id="new-task-in-progress" placeholder="Task title...">
+          <button class="add-task-btn" data-status="in-progress">+ Add Task</button>
+        </div>
+        <div class="task-list" id="column-in-progress"></div>
+      </div>
+
+      <div class="column" data-status="done">
+        <h3>Done</h3>
+        <div class="add-task-box">
+          <input type="text" id="new-task-done" placeholder="Task title...">
+          <button class="add-task-btn" data-status="done">+ Add Task</button>
+        </div>
+        <div class="task-list" id="column-done"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK DETAIL MODAL -->
+  <div id="task-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="close-modal-btn">✖</button>
+      <h3 id="modal-task-title"></h3>
+      <p id="modal-task-description" style="margin-bottom: 12px; color: #5e6c84;"></p>
+
+      <label style="font-size: 13px; font-weight: bold;">Assign to:</label>
+      <select id="modal-assign-select" style="width:100%; padding:8px; margin: 8px 0 15px; border-radius:6px; border:1px solid #ccc;"></select>
+
+      <h4 style="margin-bottom: 10px;">Comments</h4>
+      <div id="modal-comments-list"></div>
+
+      <div class="comment-input-row">
+        <input type="text" id="modal-comment-input" placeholder="Write a comment...">
+        <button id="modal-comment-send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for real-time notifications -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
